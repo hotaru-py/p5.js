@@ -4,6 +4,7 @@
  */
 
 import * as constants from '../core/constants';
+import p5Main from './main';
 import { Graphics } from '../core/p5.Graphics';
 import { Renderer } from './p5.Renderer';
 import GeometryBuilder from '../webgl/GeometryBuilder';
@@ -44,7 +45,9 @@ export class Renderer3D extends Renderer {
       // hide if offscreen buffer by default
       this.canvas.style.display = 'none';
     }
-    this.elt.id = 'defaultCanvas0';
+    if (!this.elt.id) {
+      this.elt.id = `defaultCanvas${p5Main.sketchCount++}`;
+    }
     this.elt.classList.add('p5Canvas');
 
     // Set and return p5.Element
